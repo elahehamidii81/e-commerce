@@ -12,7 +12,7 @@ export default function FirstStep({phoneNumber,changePhone,changePage}) {
     headers:{
       "Content-type":"application/json",
     },
-    body:JSON.stringify(phoneNumber),
+    body:JSON.stringify({phoneNumber}),
   });
   notify(result.success?"success":"error",result.message);
   if(result.success){
