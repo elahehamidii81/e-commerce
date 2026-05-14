@@ -13,11 +13,11 @@ export default function Auth() {
         pageType == "first" ? (
           <FirstStep phoneNumber={phoneNumber} changePhone={setPhoneNumber} changePage={setPageType} />
         ) : pageType == "forget" ? (
-          <ForgetPass changePage={setPageType} />
+          <ForgetPass changePage={setPageType} changePhone={setPhoneNumber} />
         ) : pageType == "password" ? (
           <LoginPass phoneNumber={phoneNumber} changePage={setPageType} />
         ) : (
-          <LoginOtp phoneNumber={phoneNumber} />
+          <LoginOtp phoneNumber={phoneNumber}  changePage={setPageType}/>
         )
       }
     </>
