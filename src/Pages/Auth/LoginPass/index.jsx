@@ -41,11 +41,32 @@ export default function LoginPass({ phoneNumber, changePage }) {
     setLoading(false);
   }
   return (
-    <form onSubmit={handleSubmit}>
-      <span onClick={() => changePage("first")}>بازگشت</span>
+    <form  className="
+    w-full max-w-sm mx-auto
+    mt-16 sm:mt-24
+    bg-third
+    rounded-2xl
+    p-6 sm:p-8
+    flex flex-col gap-4 
+  " onSubmit={handleSubmit}>
+      <span className="
+      text-sm
+     text-gray-500
+      cursor-pointer
+      hover:underline
+      w-fit" onClick={() => changePage("first")}>← بازگشت</span>
       <input type="text" value={phoneNumber} readOnly
       name=''
       id=''
+       className="
+      w-full
+      rounded-xl
+      bg-bg
+      px-4 py-3
+      text-sm sm:text-base
+      text-gray-500
+      cursor-not-allowed
+    "
        />
        <input type="password"
        value={password}
@@ -53,10 +74,41 @@ export default function LoginPass({ phoneNumber, changePage }) {
        placeholder='رمز عبور خود را وارد کنید'
        name=''
        id=''
+       className="
+      w-full
+      rounded-xl
+      bg-bg
+      px-4 py-3
+      text-sm sm:text-base
+      text-gray-700
+      placeholder:text-gray-400
+      focus:outline-none
+      focus:ring-2
+      focus:ring-primary"
        />
-       <button disabled={loading||!phoneNumber||!password} type='submit'>واردشوید</button>
-       <span onClick={handleOtp}>ورود با کد پیامکی</span>
-       <span onClick={()=>changePage("forget")}>رمز عبور خودرا فراموش کرده اید؟</span>
+       <button disabled={loading||!phoneNumber||!password} type='submit'    className="
+      w-full
+      rounded-xl
+      bg-primary
+      text-white
+      py-3
+      font-medium
+      transition
+      hover:bg-secondary
+      disabled:opacity-50
+      disabled:cursor-not-allowed">واردشوید</button>
+       <span onClick={handleOtp} className="
+      text-center
+      text-sm
+      text-gray-500
+      cursor-pointer
+      hover:text-white">ورود با کد پیامکی</span>
+       <span onClick={()=>changePage("forget")}  className="
+      text-center
+      text-sm
+      text-gray-700
+      cursor-pointer
+      hover:underline" >رمز عبور خودرا فراموش کرده اید؟</span>
     </form>
   );
 }
