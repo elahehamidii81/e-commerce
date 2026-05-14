@@ -57,25 +57,107 @@ export default function ForgetPass({ changePage, changePhone }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input type="text" name='phoneNumber' onChange={handleChange} />
-      <div>
-        <input type="text" value={fields.code} onChange={handleChange} name='code' placeholder='کد تایید را وارد کنید' />
-        <button type='button' onClick={resendCode} disabled={resendTime > 0}>  {resendTime > 0 ? formatTime() : "Resend Code"}</button>
+    <form onSubmit={handleSubmit} className="
+    w-full max-w-sm mx-auto
+    mt-16 sm:mt-24
+    bg-third
+    rounded-2xl
+    p-6 sm:p-8
+    flex flex-col gap-4 ">
+      <input type="text" name='phoneNumber' onChange={handleChange} placeholder='شماره موبایل' className="
+      w-full
+      h-11
+      px-3
+      rounded-xl
+      bg-bg
+      text-primary
+      placeholder:text-secondary
+      outline-none
+      border border-transparent
+      focus:border-primary
+      transition
+       text-right
+    "/>
+      <div  className="w-full max-w-md flex flex-col sm:flex-row gap-2 mb-4">
+        <input type="text" value={fields.code} onChange={handleChange} name='code' placeholder='کد تایید را وارد کنید'    className="
+        flex-1
+        h-11
+        px-3
+        rounded-xl
+        bg-bg
+        text-primary
+        placeholder:text-secondary
+        outline-none
+        border border-transparent
+        focus:border-primary
+        transition
+         text-right
+      "/>
+        <button type='button' onClick={resendCode} disabled={resendTime > 0}  className="
+        h-11
+        px-4
+        rounded-xl
+        text-sm
+        whitespace-nowrap
+        bg-primary
+        text-white
+        disabled:opacity-50
+        disabled:cursor-not-allowed
+        hover:bg-secondary
+        transition
+      ">  {resendTime > 0 ? formatTime() : "ارسال مجددکد"}</button>
       </div>
       <input type="password"
       name='newPassword'
       value={fields.newPassword}
-      onChange={handleChange} />
+      onChange={handleChange}  placeholder='رمز عبور جدید' className="
+      w-full
+      h-11
+      px-3
+      rounded-xl
+      bg-bg
+      text-primary
+      placeholder:text-secondary
+      outline-none
+      border border-transparent
+      focus:border-primary
+      transition
+       text-right
+    " />
 
       <input type="password"
       name='confirmPassword'
       value={fields.confirmPassword}
-      onChange={handleChange} />
+      onChange={handleChange} placeholder='تکرار رمز عبور' className="
+      w-full
+      h-11
+      px-3
+      rounded-xl
+      bg-bg
+      text-primary
+      placeholder:text-secondary
+      outline-none
+      border border-transparent
+      focus:ring-primary
+      transition
+       text-right
+    " />
 
       <button type='submit' disabled={!fields.newPassword||!fields.confirmPassword||
         loading||!fields.code||fields.newPassword!=fields.confirmPassword||fields.phoneNumber
-      }>تغییر رمز عبور</button>
+      }    className="
+      w-full
+      h-11
+      rounded-xl
+      bg-primary
+      text-white
+      font-semibold
+      disabled:opacity-50
+      disabled:cursor-not-allowed
+      hover:brightness-110
+      transition
+      text-center
+    ">  {loading ? "...در حال انجام" : "تغییر رمز عبور"}</button>
     </form>
   );
 }
