@@ -1,10 +1,11 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit"
+
 const initialState = {
     items: [],
     totalPrice: 0,
     totalPriceAfterDiscount: 0
 }
-const createSlice = createSlice({
+const cartSlice = createSlice({
     initialState,
     name: 'cartSlice',
     reducers: {
