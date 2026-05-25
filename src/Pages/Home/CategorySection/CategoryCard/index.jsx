@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export default function CategoryCard({id,title,img}) {
+export default function CategoryCard({id,title,image}) {
     const navigate=useNavigate()
   return (
     <div onClick={()=>navigate(`/products/${id}/${title.replaceAll(' ','-')}`)}>
