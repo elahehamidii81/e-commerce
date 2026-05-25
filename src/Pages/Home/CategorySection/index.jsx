@@ -12,7 +12,7 @@ export default function CategorySection() {
 
         })();
     },[]);
-    const items=categories.map((item)=>(
+    const items=categories?.map((item)=>(
         <CategoryCard 
         id={item._id}
         image={item.image}
