@@ -9,6 +9,7 @@ import Auth from "../Pages/Auth";
 import Products from "../Pages/Products";
 import ProductDetails from "../Pages/ProductDetails";
 import About from "../Pages/About";
+import NotFound from "../Pages/NotFound";
 const router = createBrowserRouter([
     {
         path: '/',
@@ -16,18 +17,18 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <Home />
+                element: <Home />,
             },
             {
                 element: <Protected />,
                 children: [
                     {
                         path: '/cart',
-                        element: <Cart />
+                        element: <Cart />,
                     },
                     {
                         path: '/profile',
-                        element: <Profile />
+                        element: <Profile />,
                     }
                 ]
             },
@@ -36,21 +37,26 @@ const router = createBrowserRouter([
                 children:[
                     {
                         path:'/auth',
-                        element:<Auth/>
+                        element:<Auth/>,
                     },
                 ],
                 
             },
             {
                 path:'products/:categoryId/:categoryName',
-                element:<Products/>
+                element:<Products/>,
             },
             {
                 path:'product-details/:id/:name',
-                element:<ProductDetails/>
-            },{
+                element:<ProductDetails/>,
+            },
+            {
                 path:'about',
                 element:<About/>,
+            },
+            {
+                path:'*',
+                element:<NotFound/>,
             },
 
         ],
