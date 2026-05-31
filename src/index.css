@@ -8,7 +8,43 @@
 @layer base{
     html{
         font-family: "Vazirmatn",sans-serif;
-    }
+    }}
+    .swiper-button-next,
+   .swiper-button-prev{
+    color: var(--color-primary)!important;
+    background-color: var(--color-third) ;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50%;
+    padding: 24px;
+    transition: all 0.3;
+   }
+    .swiper-button-next::after,
+  .swiper-button-prev::after {
+    font-size: 18px !important;
+    font-weight: 700;
+  }
+
+  .swiper-button-next:hover,
+  .swiper-button-prev:hover {
+    background-color: var(--color-secondary);
+    color: white !important;
+  }
+
+  .swiper-pagination-bullet {
+    background-color: var(--color-secondary) !important;
+  }
+
+  .swiper-pagination-bullet-active {
+    background-color: var(--color-primary) !important;
+    width: 20px !important;
+    border-radius: 4px !important;
+  }
+
+@layer components {
+  .container-main {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
 }
 
 @font-face {
