@@ -58,23 +58,32 @@ export default function Profile() {
     setPasswordLoading(false)
   };
   return (
-    <div>
-      <h1>تنظیمات پروفایل</h1>
-      <div>
-        <form onSubmit={handleUpdate}>
-          <h2>بروزرسانی پروفایل</h2>
+    <div className='min-h-screen bg-bg p-6'>
+      <h1 className='text-primary text-2xl font-bold mb-8 text-right'>تنظیمات پروفایل</h1>
+      <div className='max-w-lg mx-auto flex flex-col gap-6'>
+        <form onSubmit={handleUpdate} className='bg-white rounded-2xl shadow-sm border border-third p-6
+        flex flex-col gap-4'>
+          <h2 className='text-lg font-bold text-primary text-right'>بروزرسانی پروفایل</h2>
           <input type="text" required value={fullName} onChange={(e)=>setFullName(e.target.value)}
-          placeholder='نام و نام خانوادگی خودرا وارد کنید' />
-          <button disabled={loading} type='submit'>{loading?"درحال بروزرسانی":"بروزرسانی"}</button>
+          placeholder='نام و نام خانوادگی خودرا وارد کنید'
+          className='w-full border border-third rounded-xl  px-4 py-3 text-right
+          text-sm outline-none focus:border-secondary bg-bg transition' />
+          <button disabled={loading} type='submit' className='w-full bg-primary hover:bg-secondary
+           disabled:opacity-60 text-white font-bold py-3 rounded-xl transition'>{loading?"درحال بروزرسانی":"بروزرسانی"}</button>
         </form>
 
-        <form  onSubmit={handlePassword}>
-          <h2>تغییر رمز عبور</h2>
+        <form  onSubmit={handlePassword}className='bg-white rounded-2xl shadow-sm border border-third
+        p-6 flex flex-col gap-4'>
+          <h2 className='text-lg font-bold text-primary text-right'>تغییر رمز عبور</h2>
           <input type="password" required value={oldPassword} onChange={(e)=>setOldPassword(e.target.value)}
-          placeholder='رمز عبور خودرا واردکنید' />
+          placeholder='رمز عبور خودرا واردکنید' className='w-full border border-third rounded-xl px-4 py-3
+          text-right text-sm outline-none focus:border-secondary bg-bg transition' />
           <input type="password" required value={newPassword} onChange={(e)=>setNewPassword(e.target.value)}
-          placeholder='رمز عبور جدید را وارد کنید' />
-          <button disabled={passwordLoading} type='submit'>{loading?"درحال انجام":"تغییر رمز عبور"}</button>
+          placeholder='رمز عبور جدید را وارد کنید'  className='w-full border border-third rounded-xl px-4 py-3
+          text-right text-sm outline-none focus:border-secondary bg-bg transition'/>
+          <button disabled={passwordLoading} type='submit' className='w-full bg-primary hover:bg-secondary rounded-xl
+          text-white
+          disabled:opacity-60'>{passwordLoading?"درحال انجام":"تغییر رمز عبور"}</button>
         </form>
       </div>
     </div>
