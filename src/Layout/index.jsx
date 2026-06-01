@@ -7,7 +7,7 @@ export default function Layout() {
   return (
     <>
     <Navbar/>
-      <main className="pt-20 md:pt-0">
+      <main className="pt-20 md:pt-0  md:pb-0 pb-24">
       <Outlet/>
       </main>
       <Footer/>
