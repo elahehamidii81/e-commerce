@@ -11,16 +11,18 @@ export default function DiscountProduct() {
   useEffect(()=>{
     (async()=>{
       const result=await fetchData("product-variants?sort=-discountPercent&populate=productId,variantId");
+    
       setProducts(result.data);
     })();
   },[])
   return (
-    <section>
-      <div>
-        <div>
-        <h2>تخفیفات جذاب</h2>
+    <section className='w-full py-16 bg-bg'>
+      <div className='container-main'>
+        <div className='flex items-center justify-end gap-3 mb-10'>
+        <h2 className='text-3xl font-bold text-primary'>تخفیفات جذاب</h2>
+        <div className='w-1.5 h-8 bg-secondary rounded-full'/>
         </div>
-      </div>
+     
       <Swiper modules={[Navigation, Autoplay]}
         spaceBetween={20}
         slidesPerView={1}
@@ -35,7 +37,7 @@ export default function DiscountProduct() {
           delay: 4000,
           disableOnInteraction: false,
         }}
-        navigation={true}>
+        navigation={true} className='w-full'>
 
         {products?.map((item) => {
           console.log(item)
@@ -51,6 +53,7 @@ export default function DiscountProduct() {
           </SwiperSlide>
 })}
       </Swiper>
+       </div>
     </section>
   );
 }
