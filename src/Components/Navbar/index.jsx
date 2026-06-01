@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate,useLocation  } from 'react-router-dom';
 import { logout } from '../../Store/Slices/AuthSlice';
 import { FiShoppingCart, FiUser, FiHome, FiGrid, FiInfo, FiLogIn } from 'react-icons/fi';
 import logo from '../../assets/logo/logo.jpg'
@@ -10,6 +10,8 @@ export default function Navbar() {
   const dispatch = useDispatch();
   const cartLength = useSelector(state => state.cart.items).length;
   const navigate = useNavigate();
+  const location = useLocation();
+const isProfile = location.pathname === '/profile' || location.pathname === '/auth' || location.pathname==='/about';
   return (
     <>
       {/* Desktop nav */}
@@ -39,8 +41,9 @@ export default function Navbar() {
             )}
           </ul>
           <div className='flex items-center gap-5'>
-            <input type="text" placeholder='جستجوی محصول...' className=" w-80   h-10  px-4 rounded-2xl bg-third  text-sm  text-primary
-          placeholder:text-secondary  outline-none  focus:ring-2 focus:ring-primary/40"/>
+          {!isProfile && (
+            <input type="text" placeholder="جستجوی محصول..." className=" flex-1 min-w-0 h-11 px-4 rounded-2xl bg-third text-sm outline-none focus:ring-2 focus:ring-primary/30 " />
+          )}
             <div className="absolute top-12 right-0 w-full">
               {/* {search result} */}
             </div>
@@ -68,10 +71,9 @@ export default function Navbar() {
           </Link>
 
           {/* search */}
-          <input
-            type="text"
-            placeholder="جستجوی محصول..."
-            className=" flex-1 min-w-0 h-11   px-4  rounded-2xl  bg-third  text-sm  outline-none  focus:ring-2 focus:ring-primary/30 " />
+           {!isProfile && (
+            <input type="text" placeholder="جستجوی محصول..." className=" flex-1 min-w-0 h-11 px-4 rounded-2xl bg-third text-sm outline-none focus:ring-2 focus:ring-primary/30 " />
+          )}
         </div>
       </div>
 
