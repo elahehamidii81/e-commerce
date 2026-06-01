@@ -5,29 +5,31 @@
     --color-third:#E4DCCF;
     --color-bg:#F0EBE3;
 }
-@layer base{
-    html{
-        font-family: "Vazirmatn",sans-serif;
-    }}
-    .swiper-button-next,
-   .swiper-button-prev{
-    color: var(--color-primary)!important;
-    background-color: var(--color-third) ;
-    width: 40px !important;
-    height: 40px !important;
-    border-radius: 50%;
-    padding: 24px;
-    transition: all 0.3;
-   }
-    .swiper-button-next::after,
+@layer base {
+  html {
+    font-family: "Vazirmatn", sans-serif;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    color: var(--color-primary) !important;
+   background: var(--color-third);
+   border-radius: 50%;
+   height: 40px;
+   width: 40px;
+   padding: 8px;
+  }
+
+  .swiper-button-next::after,
   .swiper-button-prev::after {
     font-size: 18px !important;
-    font-weight: 700;
+    font-weight: 700 !important;
+    color: var(--color-primary) !important;
   }
 
   .swiper-button-next:hover,
   .swiper-button-prev:hover {
-    background-color: var(--color-secondary);
+    background-color: var(--color-secondary) !important;
     color: white !important;
   }
 
@@ -40,6 +42,7 @@
     width: 20px !important;
     border-radius: 4px !important;
   }
+}
 
 @layer components {
   .container-main {
