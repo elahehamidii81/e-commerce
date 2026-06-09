@@ -58,10 +58,11 @@ export default function ProductCard({title, categoryTitle,brandTitle,image,price
         <button
           onClick={(e) => {
             e.stopPropagation();
+            navigate(`/product-details/${id}/${title.replaceAll(" ", "-")}`);
           }}
           className="w-full mt-2 bg-primary hover:bg-secondary text-white text-sm font-bold py-2 rounded-xl transition"
-        >
-          افزودن به سبد
+        > 
+        مشاهده و افزودن به سبد
         </button>
       </div>
     </div>
