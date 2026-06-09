@@ -62,17 +62,17 @@ const isProfile = location.pathname === '/profile' || location.pathname === '/au
       {/* ================= MOBILE NAVBAR ================= */}
 
       {/* TOP NAVBAR */}
-      <div dir="rtl"
-        className=" md:hidden fixed top-0 left-0 w-full bg-bg border-b border-third z-50 shadow-sm">
-        <div className="flex items-center gap-3 py-3 px-4">
+      <div dir="rtl" className=" md:hidden fixed top-0 left-0 w-full bg-bg border-b border-third z-50 shadow-sm">
+        <div className="flex items-center gap-5 py-3 px-4">
 
           <Link to="/">
             <img src={logo} alt="logo"  className="h-10 w-10 rounded-xl object-contain flex-shrink-0"/>
           </Link>
 
           {/* search */}
+          
            {!isProfile && (
-            <input type="text" placeholder="جستجوی محصول..." className=" flex-1 min-w-0 h-11 px-4 rounded-2xl bg-third text-sm outline-none focus:ring-2 focus:ring-primary/30 " />
+            <input type="text" placeholder="جستجوی محصول..." className="  flex-1 min-w-o h-11 px-6 rounded-2xl bg-third text-sm outline-none focus:ring-2 focus:ring-primary/30 " />
           )}
         </div>
       </div>
