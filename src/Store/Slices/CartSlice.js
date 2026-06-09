@@ -12,7 +12,7 @@ const cartSlice = createSlice({
         addItem: (state, action) => { 
             let add=false;
             state.totalPrice+=action.payload.price;
-            state.totalPriceAfterDiscount+=action.payload.totalPriceAfterDiscount;
+            state.totalPriceAfterDiscount+=action.payload.priceAfterDiscount;
             state.items=state.items.map((item)=>{
                 if(item._id==action.payload._id){
                     item.cartQuantity++;
@@ -29,7 +29,7 @@ const cartSlice = createSlice({
                 if(item._id==action.payload){
                     item.cartQuantity--;
                     state.totalPrice-=item.price;
-                    state.totalPriceAfterDiscount-=item.totalPriceAfterDiscount;
+                    state.totalPriceAfterDiscount-=item.priceAfterDiscount;
                     if(item.cartQuantity==0){
                         return false;
                     }
