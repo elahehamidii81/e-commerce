@@ -9,6 +9,7 @@ export default function Home() {
       <MainSlider/>
       <DiscountProduct/>
       <CategorySection/>
+      <NewProducts />
     </>
   );
 }
