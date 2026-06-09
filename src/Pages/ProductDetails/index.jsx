@@ -81,7 +81,7 @@ export default function ProductDetails() {
   return (
     <div dir='rtl' className='max-w-6xl mx-auto px-4 py-10'>
       <div className='grid md:grid-cols-2 gap-10'>
-        {/* تصویر */}
+        {/* image*/}
          <div className="flex flex-col gap-4">
           <div className="rounded-2xl overflow-hidden border border-third bg-white">
             <img
