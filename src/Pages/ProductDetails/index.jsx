@@ -25,7 +25,7 @@ export default function ProductDetails() {
 
   if (!product) return <Loading />;
 
-  const imgItems = product.image?.map((item, index) => (
+  const imgItems = product.images?.map((item, index) => (
     <img
       key={index} onClick={() => setCurrentImage(index)} src={import.meta.env.VITE_BASE_FILE + item}
       className={`w-16 h-16 object-cover rounded-xl cursor-pointer border-2 transition 
@@ -62,7 +62,7 @@ export default function ProductDetails() {
                 <FiShoppingCart size={15} />
                 {outOfStock ? "ناموجود" : "افزودن به سبد"} </button>
             ) : (
-              <div>
+              <div className="flex items-center gap-2">
                 <button onClick={() => dispatch(removeItem(item._id))} className='w-8 h-8 items-center justify-center
                 bg-third hover:bg-secondary hover:text-white text-primary font-bold rounded-xl transition'>-</button>
                 <span>{cartQuantity}</span>
