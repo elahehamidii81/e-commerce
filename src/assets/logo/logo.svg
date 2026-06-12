@@ -1,0 +1,27 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+
+  <g transform="translate(100, 100)">
+
+    <circle cx="0" cy="0" r="90" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="85" fill="none" stroke="#C9A84C" stroke-width="0.5"/>
+
+    <polygon points="0,-42 30,-8 0,30 -30,-8" fill="#C9A84C"/>
+    <polygon points="0,-42 30,-8 0,8" fill="#B8922A"/>
+    <polygon points="0,-42 -30,-8 0,8" fill="#E2BC6A"/>
+    <polygon points="30,-8 0,30 0,8" fill="#A07820"/>
+    <polygon points="-30,-8 0,30 0,8" fill="#C9A84C"/>
+    <polygon points="-30,-8 30,-8 0,8" fill="#D4AE50"/>
+
+    <line x1="-75" y1="0" x2="-50" y2="0" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="50" y1="0" x2="75" y2="0" stroke="#C9A84C" stroke-width="1"/>
+    <circle cx="-75" cy="0" r="2.5" fill="#C9A84C"/>
+    <circle cx="75" cy="0" r="2.5" fill="#C9A84C"/>
+    <circle cx="0" cy="-90" r="2.5" fill="#C9A84C"/>
+    <circle cx="0" cy="90" r="2.5" fill="#C9A84C"/>
+
+    <text x="0" y="-55" text-anchor="middle" font-family="serif" font-size="11" font-weight="400" fill="#C9A84C" letter-spacing="4">گالری</text>
+    <text x="0" y="55" text-anchor="middle" font-family="serif" font-size="12" font-weight="700" fill="#C9A84C" letter-spacing="5">درخشان</text>
+    <text x="0" y="70" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#C9A84C" letter-spacing="3" opacity="0.7">GOLD GALLERY</text>
+
+  </g>
+</svg>
