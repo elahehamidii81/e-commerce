@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate,useLocation  } from 'react-router-dom';
 import { logout } from '../../Store/Slices/AuthSlice';
 import { FiShoppingCart, FiUser, FiHome, FiGrid, FiInfo, FiLogIn } from 'react-icons/fi';
-import logo from '../../assets/logo/logo.jpg'
+import logo from '../../assets/logo/logo.svg'
 
 export default function Navbar() {
   const { token } = useSelector(state => state.auth);
