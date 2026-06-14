@@ -1,4 +1,4 @@
-import React, { useEffect,useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import fetchData from '../../../Utils/fetchData';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
@@ -15,7 +15,7 @@ export default function NewProduct() {
         })();
     }, [])
     return (
-        <section className='w-full py-16 bg-white'>
+        <section className='w-full py-16 bg-bg'>
             <div className='container-main'>
                 <div className='flex items-center justify-end gap-3 mb-10'>
                     <h2 className='text-3xl font-bold text-primary'>جدیدترین محصولات</h2>
@@ -32,9 +32,9 @@ export default function NewProduct() {
                     }}
                     loop={true}
                     navigation={true}
-                    className='w-full'>
+                    className='w-full '>
                     {products?.map((item) => (
-                        <SwiperSlide key={item._id}>
+                        <SwiperSlide key={item._id} >
                             <ProductCard
                                 id={item._id}
                                 title={item.title}
@@ -42,9 +42,10 @@ export default function NewProduct() {
                                 categoryTitle={item.categoryId?.title}
                                 brandTitle={item.brandId?.title}
                                 avgRating={item.avgRating}
-                                price={item.price}
-                                priceAfterDiscount={item.priceAfterDiscount}
-                                discountPercent={item.discountPercent} />
+                                price={item.defaultProductVariantId?.price}
+                                priceAfterDiscount={item.defaultProductVariantId?.priceAfterDiscount}
+                                discountPercent={item.defaultProductVariantId?.discountPercent}
+                                 />
                         </SwiperSlide>
                     ))}
                 </Swiper>
