@@ -31,12 +31,12 @@ const isProfile = location.pathname === '/profile' || location.pathname === '/au
               <Link to={'/products/all/all-category'}>محصولات</Link>
             </li>
             {!token ? (
-              <li className="hover:text-primary transition">
+              <li className="hover:text-primary transition bg-third p-2 rounded-xl">
                 <Link to={'/auth'}>ثبت نام/ورود</Link>
               </li>
             ) : (
               <li>
-                <button onClick={() => dispatch(logout())} className='text-red-400 hover:text-red-600 transition'>خروج از حساب</button>
+                <button onClick={() => dispatch(logout())} className='text-white bg-red-500 hover:bg-red-900 p-2 rounded-xl transition'>خروج از حساب</button>
               </li>
             )}
           </ul>
