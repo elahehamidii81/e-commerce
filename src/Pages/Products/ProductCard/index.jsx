@@ -19,7 +19,7 @@ export default function ProductCard({title, categoryTitle,brandTitle,image,price
         </span>
       )}
 
-      <div className="h-44 bg-bg flex justify-center items-center overflow-hidden px-4 pt-4">
+      <div className="h-44 bg-third flex justify-center items-center overflow-hidden px-4 pt-4">
         <img
           src={image}
           alt={title}
