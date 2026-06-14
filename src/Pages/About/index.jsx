@@ -3,9 +3,9 @@ import { FiAward, FiShield, FiTruck, FiHeart } from 'react-icons/fi';
 import aboutImg from '../../assets/pictures/about.jpg';
 export default function About() {
   return (
-     <div dir="rtl" className="bg-bg">
+    <div dir="rtl" className="bg-bg">
 
-     
+
       <div className="bg-primary text-white py-16 text-center">
         <h1 className="text-3xl sm:text-4xl font-bold mb-3">درباره گالری درخشان</h1>
         <p className="text-white/70 text-sm sm:text-base max-w-xl mx-auto leading-7">
@@ -15,27 +15,27 @@ export default function About() {
 
       <div className="container-main py-14 flex flex-col gap-16">
 
-      
-        <div className="grid md:grid-cols-2 gap-10 items-center">
-  <div className="flex flex-col gap-4">
-    <h2 className="text-2xl font-bold text-primary">داستان ما</h2>
-    <p className="text-secondary text-sm leading-8">
-      گالری درخشان فعالیت خود را با یک کارگاه کوچک طلاسازی آغاز کرد و امروز با تکیه بر تجربه
-      و اعتماد مشتریان، به یکی از مجموعه‌های معتبر در حوزه زیورآلات تبدیل شده‌ایم. ما باور داریم
-      که هر قطعه طلا باید داستانی برای صاحبش داشته باشد؛ به همین دلیل، در کنار کیفیت ساخت،
-      به طراحی و ظرافت هر محصول نیز توجه ویژه‌ای داریم.
-    </p>
-    <p className="text-secondary text-sm leading-8">
-      تمام محصولات ما دارای گواهی عیار و ضمانت بازخرید هستند تا با اطمینان کامل خریدی مطمئن
-      را تجربه کنید.
-    </p>
-  </div>
-  <div className="rounded-2xl h-72 overflow-hidden">
-    <img src={aboutImg} alt="گالری درخشان" className="w-full h-full object-cover" />
-  </div>
-</div>
 
-       
+        <div className="grid md:grid-cols-2 gap-10 items-center">
+          <div className="flex flex-col gap-4">
+            <h2 className="text-2xl font-bold text-primary">داستان ما</h2>
+            <p className="text-secondary text-sm leading-8">
+              گالری درخشان فعالیت خود را با یک کارگاه کوچک طلاسازی آغاز کرد و امروز با تکیه بر تجربه
+              و اعتماد مشتریان، به یکی از مجموعه‌های معتبر در حوزه زیورآلات تبدیل شده‌ایم. ما باور داریم
+              که هر قطعه طلا باید داستانی برای صاحبش داشته باشد؛ به همین دلیل، در کنار کیفیت ساخت،
+              به طراحی و ظرافت هر محصول نیز توجه ویژه‌ای داریم.
+            </p>
+            <p className="text-secondary text-sm leading-8">
+              تمام محصولات ما دارای گواهی عیار و ضمانت بازخرید هستند تا با اطمینان کامل خریدی مطمئن
+              را تجربه کنید.
+            </p>
+          </div>
+          <div className="rounded-2xl h-72 overflow-hidden">
+            <img src={aboutImg} alt="گالری درخشان" className="w-full h-full object-cover" />
+          </div>
+        </div>
+
+
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { icon: <FiAward size={22} />, title: 'ضمانت عیار', desc: 'تمام محصولات دارای گواهی عیار معتبر' },
@@ -53,7 +53,7 @@ export default function About() {
           ))}
         </div>
 
-     
+
         <div className="bg-primary rounded-2xl py-10 px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
             {[
@@ -70,7 +70,7 @@ export default function About() {
           </div>
         </div>
 
-      
+
         <div className="text-center max-w-2xl mx-auto flex flex-col gap-4">
           <h2 className="text-2xl font-bold text-primary">تعهد ما به شما</h2>
           <p className="text-secondary text-sm leading-8">
