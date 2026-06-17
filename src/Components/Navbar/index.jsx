@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState,useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useNavigate,useLocation  } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { logout } from '../../Store/Slices/AuthSlice';
 import { FiShoppingCart, FiUser, FiHome, FiGrid, FiInfo, FiLogIn } from 'react-icons/fi';
 import logo from '../../assets/logo/logo.svg'
+import fetchData from '../../Utils/fetchData';
 
 export default function Navbar() {
   const { token } = useSelector(state => state.auth);
@@ -11,7 +12,90 @@ export default function Navbar() {
   const cartLength = useSelector(state => state.cart.items).length;
   const navigate = useNavigate();
   const location = useLocation();
-const isProfile = location.pathname === '/profile' || location.pathname === '/auth' || location.pathname==='/about';
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [searchInp, setSearchInp] = useState('');
+  const [searchResult, setSearchResult] = useState(null);
+
+  const isProfile = location.pathname === '/profile' || location.pathname === '/auth' || location.pathname === '/about';
+
+   useEffect(()=>{
+    window.addEventListener('click',(e)=>{
+      if(!e.target.closest('.searchInp')){
+        setSearchInp('')
+        setSearchResult(null)
+      }
+    })
+  },[])
+  useEffect(() => {
+
+    if (!searchInp || searchInp.length < 3) {
+      setSearchResult(null);
+      return;
+    }
+
+    (async () => {
+      const result = await fetchData(`search?q=${searchInp}`);
+      if (result.success) setSearchResult(result.data);
+      else setSearchResult("notFound");
+    })();
+  }, [searchInp]);
+
+  const searchDropdown = (
+    <div
+      className={`absolute left-0 right-0 top-14 rounded-2xl shadow-lg bg-white border border-third
+      overflow-hidden transition-all duration-300 z-50
+      ${searchInp.length >= 3 ? "max-h-100 opacity-100" : "max-h-0 opacity-0 pointer-events-none"}`}
+    >
+      {searchInp && searchResult === "notFound" && (
+        <div className="p-4 text-center text-secondary text-sm">نتیجه‌ای یافت نشد</div>
+      )}
+
+      {searchInp && !searchResult && (
+        <div className="p-4 text-center text-secondary text-sm">در حال جستجو...</div>
+      )}
+
+      {searchResult && searchResult !== "notFound" && (
+        <div className="p-4 flex flex-col gap-4">
+          {searchResult.categories?.length > 0 && (
+            <div>
+              <h2 className="text-xs font-bold text-secondary mb-2">دسته‌بندی‌ها</h2>
+              <div className="flex flex-col gap-2">
+                {searchResult.categories.map((item) => (
+                  <div
+                    key={item._id}
+                    onClick={() => navigate(`/products/${item._id}/${item.title.replaceAll(" ", "-")}`)}
+                    className="flex items-center gap-3 p-2 rounded-xl cursor-pointer hover:bg-bg transition"
+                  >
+                    <img src={import.meta.env.VITE_BASE_FILE + item.image} className="w-10 h-10 object-cover rounded-lg" />
+                    <span className="text-sm font-medium text-primary">{item.title}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {searchResult.products?.length > 0 && (
+            <div>
+              <h2 className="text-xs font-bold text-secondary mb-2">محصولات</h2>
+              <div className="flex flex-col gap-2">
+                {searchResult.products.map((item) => (
+                  <div
+                    key={item._id}
+                    onClick={() => navigate(`/product-details/${item._id}/${item.title.replaceAll(" ", "-")}`)}
+                    className="flex items-center gap-3 p-2 rounded-xl cursor-pointer hover:bg-bg transition"
+                  >
+                    <img src={import.meta.env.VITE_BASE_FILE + item.images[0]} className="w-10 h-10 object-cover rounded-lg" />
+                    <span className="text-sm font-medium text-primary">{item.title}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <>
       {/* Desktop nav */}
@@ -40,20 +124,26 @@ const isProfile = location.pathname === '/profile' || location.pathname === '/au
               </li>
             )}
           </ul>
-          <div className='flex items-center gap-5'>
-          {!isProfile && (
-            <input type="text" placeholder="جستجوی محصول..." className=" flex-1 min-w-0 h-11 px-4 rounded-2xl bg-third text-sm outline-none focus:ring-2 focus:ring-primary/30 " />
-          )}
-            <div className="absolute top-12 right-0 w-full">
-              {/* {search result} */}
-            </div>
-          
-          <div onClick={() => navigate('/cart')} className="relative cursor-pointer">
-            {cartLength > 0 && (<span className="  absolute -top-2 -right-2  w-5 h-5  rounded-full bg-primary
+         <div className='flex items-center gap-5'>
+            {!isProfile && (
+              <div className="relative">
+                <input
+                  type="text"
+                  value={searchInp}
+                  onChange={(e) => setSearchInp(e.target.value)}
+                  placeholder="جستجوی محصول..."
+                  className="searchInp flex-1 min-w-0 w-64 h-11 px-4 rounded-2xl bg-third text-sm outline-none focus:ring-2 focus:ring-primary/30"
+                />
+                {searchDropdown}
+              </div>
+            )}
+
+            <div onClick={() => navigate('/cart')} className="relative cursor-pointer">
+              {cartLength > 0 && (<span className="  absolute -top-2 -right-2  w-5 h-5  rounded-full bg-primary
             text-white  text-xs  flex items-center justify-center">{cartLength}</span>)}
-            <FiShoppingCart size={22} className="text-primary hover:text-secondary transition" />
-          </div>
-          {token &&( <Link to={'/profile'}><FiUser className="text-primary hover:text-secondary transition" /></Link>)}
+              <FiShoppingCart size={22} className="text-primary hover:text-secondary transition" />
+            </div>
+            {token && (<Link to={'/profile'}><FiUser className="text-primary hover:text-secondary transition" /></Link>)}
           </div>
         </div>
 
@@ -61,19 +151,24 @@ const isProfile = location.pathname === '/profile' || location.pathname === '/au
 
       {/* ================= MOBILE NAVBAR ================= */}
 
-      {/* TOP NAVBAR */}
-      <div dir="rtl" className=" md:hidden fixed top-0 left-0 w-full bg-bg border-b border-third z-50 shadow-sm">
+      <div dir="rtl" className="md:hidden fixed top-0 left-0 w-full bg-bg border-b border-third z-50 shadow-sm">
         <div className="flex items-center gap-5 py-3 px-4">
-
           <Link to="/">
-            <img src={logo} alt="logo"  className="h-10 w-10 rounded-xl object-contain flex-shrink-0"/>
+            <img src={logo} alt="logo" className="h-10 w-10 rounded-xl object-contain flex-shrink-0" />
           </Link>
 
-          {/* search */}
-          
-           {!isProfile && (
-            <input type="text" placeholder="جستجوی محصول..." className="  flex-1 min-w-o h-11 px-6 rounded-2xl bg-third text-sm outline-none focus:ring-2 focus:ring-primary/30 " />
-          )}
+          {!isProfile && (
+            <div className="relative flex-1">
+              <input
+                type="text"
+                value={searchInp}
+                onChange={(e) => setSearchInp(e.target.value)}
+                placeholder="جستجوی محصول..."
+                className="searchInp w-full h-11 px-6 rounded-2xl bg-third text-sm outline-none focus:ring-2 focus:ring-primary/30"
+              />
+              {searchDropdown}
+            </div>
+             )}
         </div>
       </div>
 
